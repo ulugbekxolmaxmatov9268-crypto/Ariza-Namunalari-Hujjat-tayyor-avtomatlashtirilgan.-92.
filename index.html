@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YuristAI.uz — Onlayn Huquqiy Yordam Platformasi</title>
+<style>
+  :root { --primary: #0f294a; --accent: #c59b27; --green: #16a34a; --bg: #f1f5f9; --text: #1e293b; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: var(--primary); color: #fff; padding: 16px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--accent); flex-wrap: wrap; gap: 10px; }
+  .logo { font-size: 26px; font-weight: bold; }
+  .logo span { color: var(--accent); }
+  .day-status { background: #1e3a8a; border: 1px solid var(--accent); padding: 6px 14px; border-radius: 20px; font-size: 13px; color: #fef08a; font-weight: 600; }
+  .hero { background: linear-gradient(135deg, #0f294a 0%, #1d4ed8 100%); color: #fff; text-align: center; padding: 40px 20px 60px; }
+  .hero h1 { font-size: 28px; margin-bottom: 10px; }
+  .hero p { max-width: 720px; margin: 0 auto; color: #e2e8f0; font-size: 15px; }
+  .main-layout { max-width: 1250px; margin: -35px auto 50px; padding: 0 20px; display: grid; grid-template-columns: 1fr 310px; gap: 25px; align-items: start; }
+  @media (max-width: 960px) { .main-layout { grid-template-columns: 1fr; } }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 25px; }
+  .card { background: #fff; padding: 18px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); border-top: 4px solid var(--primary); cursor: pointer; transition: 0.2s; }
+  .card:hover { transform: translateY(-3px); border-top-color: var(--accent); }
+  .card.active { border: 2px solid var(--accent); background: #fffbeb; }
+  .card h3 { color: var(--primary); font-size: 16px; margin-bottom: 6px; }
+  .card p { font-size: 13px; color: #475569; margin-bottom: 10px; }
+  .price { font-weight: bold; color: var(--green); font-size: 14px; }
+  .workspace { background: #fff; padding: 24px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.07); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 768px) { .workspace { grid-template-columns: 1fr; } }
+  .form-group { margin-bottom: 12px; }
+  label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px; color: var(--primary); }
+  input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+  textarea { height: 95px; resize: vertical; }
+  .discount-check { background: #ecfdf5; border: 2px solid #10b981; padding: 11px; border-radius: 10px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .discount-check input { width: 19px; height: 19px; cursor: pointer; }
+  .discount-check span { font-size: 13px; font-weight: 600; color: #065f46; }
+  .price-banner { background: #f8fafc; border-left: 4px solid var(--accent); padding: 11px 14px; margin-bottom: 14px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .final-price { font-size: 19px; font-weight: bold; color: var(--green); }
+  .btn { width: 100%; padding: 13px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+  .btn-pay { background: var(--green); color: #fff; box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3); }
+  .btn-pay:hover { background: #15803d; }
+  .doc-preview { background: #f8fafc; border: 1px dashed #94a3b8; padding: 20px; border-radius: 8px; font-family: 'Times New Roman', serif; font-size: 14px; white-space: pre-wrap; min-height: 380px; position: relative; color: #000; }
+  .watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-25deg); font-size: 22px; color: rgba(15, 41, 74, 0.14); font-weight: bold; pointer-events: none; text-align: center; }
+  .side-panel { background: linear-gradient(180deg, #065f46 0%, #047857 100%); color: #fff; padding: 22px; border-radius: 14px; box-shadow: 0 8px 25px rgba(6, 95, 70, 0.25); border: 2px solid #34d399; position: sticky; top: 20px; }
+  .side-badge { background: #fef08a; color: #065f46; display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 10px; }
+  .side-panel h2 { font-size: 20px; margin-bottom: 12px; line-height: 1.3; }
+  .side-box { background: rgba(255,255,255,0.12); padding: 12px; border-radius: 10px; margin-bottom: 12px; font-size: 13px; }
+  .side-box strong { color: #fef08a; font-size: 15px; display: block; margin-bottom: 4px; }
+  .side-btn { background: #fef08a; color: #065f46; width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; }
+  .side-btn:hover { background: #fde047; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); align-items: center; justify-content: center; z-index: 999; padding: 15px; }
+  .modal-box { background: #fff; padding: 25px; border-radius: 14px; max-width: 460px; width: 100%; text-align: center; }
+  .card-copy-box { background: #f1f5f9; border: 2px dashed var(--primary); padding: 14px; border-radius: 10px; margin: 14px 0; }
+  .card-num { font-size: 20px; font-weight: bold; color: var(--primary); letter-spacing: 1px; margin: 6px 0; }
+  .copy-btn { background: var(--primary); color: #fff; border: none; padding: 7px 14px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+  .action-btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 8px; color: #fff; }
+  .tg-btn { background: #0088cc; }
+  .word-btn { background: #1e40af; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Yurist<span>AI</span>.uz</div>
+  <div class="day-status" id="dayIndicator">Yuklanmoqda...</div>
+</header>
+
+<section class="hero">
+  <h1>O'zbekiston Bo'ylab Onlayn Huquqiy Yordam Platformasi</h1>
+  <p>Avto jarimalarni bekor qilish, fuqarolik va ma'muriy sudlarga da'vo arizalari, prokuratura hamda IIOga qonuniy shikoyatlar yozish xizmati.</p>
+</section>
+
+<div class="main-layout">
+  <div>
+    <div class="grid">
+      <div class="card active" onclick="selectService('gai', this)">
+        <h3>1. Avto jarimani bekor qilish</h3>
+        <p>GAI qarorlari va kamera jarimalari ustidan MJtK 315-modda asosida shikoyat.</p>
+        <div class="price">Asl narxi: 50 000 so'm</div>
+      </div>
+      <div class="card" onclick="selectService('sud', this)">
+        <h3>2. Sudga da'vo arizasi</h3>
+        <p>Qarz undirish, mulkiy nizolar va oilaviy masalalar bo'yicha FPK 189-modda asosida.</p>
+        <div class="price">Asl narxi: 120 000 so'm</div>
+      </div>
+      <div class="card" onclick="selectService('jinoyat', this)">
+        <h3>3. Prokuratura / IIO shikoyati</h3>
+        <p>Noqonuniy yopilgan ishlarni qayta ochish va nazorat tartibida ariza (JPK 359-modda).</p>
+        <div class="price">Asl narxi: 150 000 so'm</div>
+      </div>
+      <div class="card" onclick="selectService('maslahat', this)">
+        <h3>4. Shaxsiy huquqiy maslahat</h3>
+        <p>Murakkab muammolar bo'yicha qonuniy yechim va individual harakatlar rejasi.</p>
+        <div class="price">Asl narxi: 100 000 so'm</div>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <div>
+        <h2 style="color:var(--primary); margin-bottom:12px; font-size:19px;">1. Ma'lumotlarni kiriting</h2>
+        <label class="discount-check">
+          <input type="checkbox" id="isDisabled" onchange="updatePriceAndDoc()">
+          <span>Men nogironligi bo'lgan shaxsman (50% chegirma / Juma kuni 100% BEPUL)</span>
+        </label>
+        <div class="form-group">
+          <label>Ism, familiya, otangizning ismi</label>
+          <input type="text" id="fio" placeholder="Masalan: Karimov Sardor Aliyevich" oninput="updatePriceAndDoc()">
+        </div>
+        <div class="form-group">
+          <label>Telefon raqamingiz</label>
+          <input type="text" id="phone" placeholder="+998 90 123 45 67" oninput="updatePriceAndDoc()">
+        </div>
+        <div class="form-group">
+          <label>Qaysi hudud va organga yuboriladi?</label>
+          <input type="text" id="organ" placeholder="Masalan: Surxondaryo viloyati Termiz shahar sudiga" oninput="updatePriceAndDoc()">
+        </div>
+        <div class="form-group">
+          <label>Ish tafsilotlari (Qaror raqami, sana, holat)</label>
+          <textarea id="details" placeholder="Bo'lgan voqeani qisqacha yozing..." oninput="updatePriceAndDoc()"></textarea>
+        </div>
+        <div class="price-banner">
+          <span>To'lov summasi:</span>
+          <span class="final-price" id="displayPrice">50 000 so'm</span>
+        </div>
+        <button class="btn btn-pay" onclick="openPayment()">2. Rasmiylashtirish va Yuklab olish</button>
+      </div>
+
+      <div>
+        <h2 style="color:var(--primary); margin-bottom:12px; font-size:19px;">Avtomatik tayyorlangan ariza</h2>
+        <div class="doc-preview">
+          <div class="watermark" id="watermarkText">NAMUNA — TASDIQLANGACH OCHILADI</div>
+          <div id="doc-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="side-panel">
+    <div class="side-badge">Ijtimoiy ko'mak</div>
+    <h2>Nogironligi bo'lgan shaxslar uchun maxsus imtiyoz!</h2>
+    <div class="side-box">
+      <strong>50% CHEGIRMA (Har kuni)</strong>
+      Barcha turdagi huquqiy maslahatlar, nafaqa, TIEK qarorlari va sudlarga ariza yozib berish yarim narxda!
+    </div>
+    <div class="side-box">
+      <strong>JUMA KUNI — TO'LIQ BEPUL (0 so'm)</strong>
+      Har hafta Juma kuni nogironligi bo'lgan yurtdoshlarimizga barcha huquqiy xizmatlar mutlaqo bepul ko'rsatiladi.
+    </div>
