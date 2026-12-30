@@ -1,110 +1,454 @@
-```html
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hujjat shablonlari avtomatlashtirilgan konstruktori</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 20px;
-            background-color: #f4f7f6;
-        }
-        .container {
-            max-width: 800px;
-            margin: auto;
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #333;
-            text-align: center;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-        }
-        input[type="text"], select, textarea {
-            width: 100%;
-            padding: 8px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-        button {
-            background-color: #28a745;
-            color: white;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            width: 100%;
-            font-size: 16px;
-        }
-        button:hover {
-            background-color: #218838;
-        }
-        .result {
-            margin-top: 20px;
-            padding: 15px;
-            background: #e9ecef;
-            border-left: 5px solid #28a745;
-            white-space: pre-wrap;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ARIZA.AI.UZ — onlayn ariza tayyorlash va fuqarolar kabineti">
+  <title>ARIZA.AI.UZ — Onlayn ariza xizmati</title>
+  <style>
+    :root { --navy:#0f294a; --blue:#1d4ed8; --gold:#c59b27; --green:#15803d; --bg:#f1f5f9; --text:#1e293b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 "Segoe UI",Tahoma,sans-serif; }
+    button,input,textarea { font:inherit; }
+    button { cursor:pointer; }
+    header { padding:14px 5%; background:var(--navy); color:white; border-bottom:4px solid var(--gold); display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .logo { color:white; text-decoration:none; font-size:25px; font-weight:800; letter-spacing:.3px; }
+    .logo span { color:var(--gold); }
+        .header-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .language-select { padding:8px 10px; border:1px solid #ffffff55; border-radius:8px; background:#fff; color:var(--navy); font:inherit; font-size:13px; }
+
+    .phone-link,.status { color:white; text-decoration:none; background:#ffffff1c; padding:7px 12px; border-radius:8px; font-size:13px; }
+    .status { color:#fef08a; border:1px solid var(--gold); }
+    .cab-btn,.btn { border:0; border-radius:8px; padding:10px 15px; font-weight:700; }
+    .cab-btn { background:var(--gold); color:var(--navy); }
+    .hero { padding:38px 20px 62px; text-align:center; color:white; background:linear-gradient(135deg,var(--navy),var(--blue)); }
+    .hero h1 { margin:0 0 10px; font-size:clamp(24px,4vw,34px); }
+    .hero p { max-width:760px; margin:auto; color:#e2e8f0; }
+    .layout { width:min(1240px,100%); margin:-35px auto 48px; padding:0 20px; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:22px; align-items:start; }
+    .services { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin-bottom:20px; }
+    .service { text-align:left; background:white; border:2px solid transparent; border-top:4px solid var(--navy); border-radius:11px; padding:14px; box-shadow:0 4px 12px #0000000d; }
+    .service:hover,.service.selected { border-color:var(--gold); background:#fffbeb; }
+    .service h2 { margin:0 0 5px; color:var(--navy); font-size:15px; }
+    .service p { margin:0 0 8px; color:#475569; font-size:12px; }
+    .service-price { color:var(--green); font-weight:700; font-size:14px; }
+    .workspace { background:white; border-radius:14px; padding:22px; display:grid; grid-template-columns:1fr 1fr; gap:22px; box-shadow:0 6px 20px #0000000d; }
+    .workspace h2 { margin:0 0 12px; color:var(--navy); font-size:19px; }
+    .notice { padding:9px 12px; border-radius:8px; margin-bottom:12px; background:#eff6ff; border:1px solid #93c5fd; color:#1e40af; font-size:13px; }
+    .discount { display:flex; align-items:flex-start; gap:10px; padding:11px; margin-bottom:13px; background:#ecfdf5; border:2px solid #10b981; border-radius:10px; cursor:pointer; }
+    .discount input { width:18px; height:18px; margin:2px 0 0; flex:none; }
+    .discount span { color:#065f46; font-size:13px; font-weight:600; }
+    .field { margin-bottom:11px; }
+    label.field-label { display:block; margin-bottom:4px; color:var(--navy); font-weight:650; font-size:13px; }
+    input[type="text"],input[type="tel"],textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; background:white; }
+    input:focus,textarea:focus { outline:2px solid #93c5fd; border-color:#3b82f6; }
+    textarea { min-height:96px; resize:vertical; }
+    .price-banner { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:10px 13px; margin:12px 0; background:#f8fafc; border-left:4px solid var(--gold); border-radius:6px; }
+    .final-price { color:var(--green); font-size:19px; font-weight:800; white-space:nowrap; }
+    .discount-note { color:#475569; font-size:12px; }
+        .payment-panel { margin:12px 0; padding:13px; border:1px solid #bae6fd; border-radius:9px; background:#f0f9ff; }
+    .payment-panel p { margin:5px 0; font-size:13px; }
+    .payment-steps { margin:9px 0; padding-left:22px; color:#334155; font-size:13px; }
+    .payment-steps li { margin:5px 0; }
+    .payment-panel strong { color:var(--navy); }
+    .payment-detail { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:10px 0; padding:9px 10px; border-radius:7px; background:white; font-size:13px; }
+    .payment-detail span { overflow-wrap:anywhere; }
+    .copy-payment { flex:none; border:0; border-radius:6px; padding:7px 9px; background:var(--navy); color:white; font-weight:700; font-size:12px; }
+    .payment-link { display:inline-block; padding:9px 12px; border-radius:7px; background:#0f766e; color:white; font-weight:700; text-decoration:none; }
+    .payment-link:hover { background:#115e59; }
+    .telegram-message { width:100%; min-height:82px; margin-top:9px; padding:9px; border:1px solid #cbd5e1; border-radius:7px; background:white; font-size:12px; }
+        .telegram-status { min-height:20px; margin-top:5px; color:#075985; font-size:12px; }
+    .access-panel { margin:14px 0; padding:13px; border:1px solid #cbd5e1; border-radius:9px; background:#f8fafc; }
+    .access-panel p { margin:5px 0 10px; color:#475569; font-size:13px; }
+    .access-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+    .access-row button { border:0; border-radius:8px; padding:9px 13px; background:var(--navy); color:white; font-weight:700; }
+    .access-row button:disabled { cursor:wait; opacity:.65; }
+    .access-status { min-height:20px; margin-top:6px; color:#075985; font-size:12px; }
+    .btn-download:disabled { cursor:not-allowed; opacity:.5; }
+    .button-row { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .btn { width:100%; color:white; }
+    .btn-save { background:var(--navy); }
+    .btn-download { background:var(--green); }
+    .preview { position:relative; min-height:400px; padding:20px; overflow-wrap:anywhere; white-space:pre-wrap; background:#f8fafc; border:1px dashed #94a3b8; border-radius:8px; font:15px/1.6 "Times New Roman",serif; color:#111827; }
+    .side-panel { position:sticky; top:18px; padding:20px; border:2px solid #34d399; border-radius:14px; color:white; background:linear-gradient(180deg,#065f46,#047857); box-shadow:0 8px 25px #065f4630; }
+    .side-panel h2 { margin:10px 0; font-size:20px; }
+    .side-panel p { font-size:14px; }
+    .side-badge { display:inline-block; padding:4px 11px; border-radius:20px; color:#065f46; background:#fef08a; font-size:12px; font-weight:700; }
+    .side-box { margin:12px 0; padding:12px; border-radius:9px; background:#ffffff1c; font-size:13px; }
+    .side-box strong { display:block; margin-bottom:4px; color:#fef08a; }
+    .side-panel a { display:block; padding:11px; border-radius:8px; background:#fef08a; color:#065f46; font-weight:700; text-align:center; text-decoration:none; }
+    footer { padding:20px; background:var(--navy); border-top:3px solid var(--gold); color:#cbd5e1; text-align:center; font-size:13px; }
+    .modal { display:none; position:fixed; inset:0; z-index:5; align-items:center; justify-content:center; padding:16px; background:#0009; }
+    .modal.open { display:flex; }
+    .modal-box { width:min(520px,100%); max-height:85vh; overflow:auto; padding:22px; border-radius:14px; background:white; }
+    .modal-box h2 { margin:0 0 12px; color:var(--navy); }
+    .close-btn { float:right; border:0; background:transparent; color:#475569; font-size:24px; }
+    .history-item { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:11px; margin:9px 0; border:1px solid #cbd5e1; border-radius:8px; background:#f8fafc; }
+    .history-item small { display:block; color:#64748b; }
+    .history-item button { border:0; border-radius:6px; padding:7px 9px; color:white; background:var(--navy); }
+    .empty { color:#64748b; }
+    @media(max-width:900px) { .layout { grid-template-columns:1fr; } .side-panel { position:static; } }
+    @media(max-width:680px) { .workspace { grid-template-columns:1fr; padding:17px; } .header-right { width:100%; } .button-row { grid-template-columns:1fr; } }
+  </style>
 </head>
 <body>
+  <header>
+    <a class="logo" href="#">ARIZA<span>.AI</span>.UZ</a>
+    <div class="header-right">
+            <a class="phone-link" href="tel:+998995536440" data-i18n="phoneLink">Tel: +998 99 553 64 40</a>
+      <select class="language-select" id="languageSelect" aria-label="Tilni tanlang">
+        <option value="uz">O‘zbekcha</option><option value="ru">Русский</option><option value="en">English</option>
+      </select>
+      <div class="status" id="dayIndicator" aria-live="polite"></div>
+      <button class="cab-btn" id="cabBtn" type="button" data-i18n="cabinet">Shaxsiy kabinet</button>
 
-<div class="container">
-    <h1>Ariza Konstruktori</h1>
-    <div class="form-group">
-        <label for="fullName">FISh:</label>
-        <input type="text" id="fullName" placeholder="Ism familiyangizni kiriting">
     </div>
-    <div class="form-group">
-        <label for="docType">Ariza turi:</label>
-        <select id="docType">
-            <option value="Mehnat ta'tili">Mehnat ta'tiliga chiqish</option>
-            <option value="Ishdan bo'shash">O'z xohishiga ko'ra ishdan bo'shash</option>
-        </select>
+  </header>
+
+  <section class="hero">
+        <h1 data-i18n="heroTitle">AI asosidagi onlayn ariza xizmati va fuqarolar kabineti</h1>
+    <p data-i18n="heroText">Kerakli xizmatni tanlang, ma’lumotlaringizni kiriting va ariza loyihasini tayyorlang. Tayyor matnni saqlashingiz yoki yuklab olishingiz mumkin.</p>
+
+  </section>
+
+  <main class="layout">
+    <div>
+      <section class="services" aria-label="Xizmatlar">
+                <button class="service selected" type="button" data-service="kredit"><h2 data-i18n="svcKredit">1. Kredit ta’tili olish</h2><p data-i18n="svcKreditText">Kredit muddatini uzaytirish va to‘lov shartlarini qayta ko‘rib chiqish bo‘yicha murojaat.</p><span class="service-price">80 000 so‘m</span></button>
+        <button class="service" type="button" data-service="gai"><h2 data-i18n="svcGai">2. Avto jarima bo‘yicha shikoyat</h2><p data-i18n="svcGaiText">Yo‘l harakati jarimasi yuzasidan shikoyat loyihasi.</p><span class="service-price">50 000 so‘m</span></button>
+        <button class="service" type="button" data-service="sud"><h2 data-i18n="svcSud">3. Sudga da’vo arizasi</h2><p data-i18n="svcSudText">Fuqarolik nizosi bo‘yicha da’vo arizasi loyihasi.</p><span class="service-price">120 000 so‘m</span></button>
+        <button class="service" type="button" data-service="prokuratura"><h2 data-i18n="svcProk">4. Prokuraturaga shikoyat</h2><p data-i18n="svcProkText">Huquq buzilishi yuzasidan murojaat loyihasi.</p><span class="service-price">150 000 so‘m</span></button>
+        <button class="service" type="button" data-service="maslahat"><h2 data-i18n="svcAdvice">5. Shaxsiy huquqiy tahlil</h2><p data-i18n="svcAdviceText">Vaziyatingiz bo‘yicha huquqiy tahlil va murojaat loyihasi.</p><span class="service-price">100 000 so‘m</span></button>
+
+      </section>
+
+      <section class="workspace">
+        <div>
+                    <h2 data-i18n="formTitle">Ma’lumotlarni kiriting</h2>
+          <div class="notice" data-i18n="notice">Ariza loyihasi kiritgan ma’lumotlaringiz asosida avtomatik yangilanadi. Yuborishdan oldin matnni tekshiring.</div>
+          <label class="discount"><input type="checkbox" id="eligible"><span data-i18n="discountText">I yoki II guruh nogironligi bo‘lgan shaxsman yoki shunday shaxsning qarovchisiman. Boshqa kunlari 50% chegirma, juma kuni bepul.</span></label>
+          <div class="field"><label class="field-label" for="fio" data-i18n="fioLabel">Ism, familiya va otasining ismi</label><input id="fio" type="text" autocomplete="name" placeholder="Masalan: Karimov Sardor Aliyevich" data-i18n-placeholder="fioPlaceholder"></div>
+          <div class="field"><label class="field-label" for="phone" data-i18n="phoneLabel">Telefon raqamingiz</label><input id="phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></div>
+          <div class="field"><label class="field-label" for="recipient" data-i18n="recipientLabel">Ariza yuboriladigan tashkilot</label><input id="recipient" type="text" placeholder="Masalan: tuman fuqarolik sudi" data-i18n-placeholder="recipientPlaceholder"></div>
+          <div class="field"><label class="field-label" for="details" data-i18n="detailsLabel">Vaziyatni batafsil bayon qiling</label><textarea id="details" placeholder="Muammo, muhim sanalar va so‘rovingizni yozing..." data-i18n-placeholder="detailsPlaceholder"></textarea></div>
+
+          <div class="price-banner"><div><strong id="priceTitle">To‘lov</strong><div class="discount-note" id="discountNote"></div></div><span class="final-price" id="finalPrice"></span></div>
+                    <div class="payment-panel">
+            <strong data-i18n="paymentTitle">To‘lov uchun karta ma’lumotlari</strong>
+            <div id="paymentDetails">
+              <div class="payment-detail"><span><span data-i18n="cardNumber">Karta raqami:</span> <strong id="paymentCard">9860 0827 1164 6974</strong></span><button class="copy-payment" type="button" data-copy="paymentCard" data-i18n="copy">Nusxalash</button></div>
+              <div class="payment-detail"><span><span data-i18n="cardOwner">Karta egasi:</span> <strong id="paymentOwner">XOLMAXMUTOV ULUGBEK</strong></span><button class="copy-payment" type="button" data-copy="paymentOwner" data-i18n="copy">Nusxalash</button></div>
+              <div class="payment-detail"><span><span data-i18n="paymentAmountLabel">To‘lov summasi:</span> <strong id="paymentAmount"></strong></span><button class="copy-payment" type="button" data-copy="paymentAmount" data-i18n="copyAmount">Summani nusxalash</button></div>
+            </div>
+            <div id="paymentInstructions">
+              <strong data-i18n="paymentStepsTitle">Karta orqali qo‘lda to‘lov qilish tartibi</strong>
+              <ol class="payment-steps">
+                <li data-i18n="paymentStep1">Karta raqami va to‘lov summasini nusxalab, bankingiz ilovasidan o‘tkazma qiling.</li>
+                <li data-i18n="paymentStep2">Telegramda admin bilan bog‘lanib, chek rasmini yuboring.</li>
+                <li data-i18n="paymentStep3">Admin to‘lovni tasdiqlagach, yuklab olish kodini beradi. Kodni pastdagi maydonga kiriting.</li>
+              </ol>
+            </div>
+            <p id="telegramContact"><span data-i18n="telegramContact">To‘lovni tasdiqlash uchun Telegram:</span> <a href="https://t.me/AbubakrSiddiq7777" target="_blank" rel="noopener">@AbubakrSiddiq7777</a></p>
+            <p id="paymentNote"><strong data-i18n="noteLabel">Eslatma:</strong> <span data-i18n="paymentNote">to‘lov avtomatik olinmaydi yoki tekshirilmaydi; chek admin tomonidan qo‘lda tasdiqlanadi.</span></p>
+            <p id="freePaymentNote" hidden data-i18n="freeNote">Bugun imtiyozli xizmat bepul. Telegram orqali bepul yuklab olish kodini so‘rang.</p>
+            <textarea class="telegram-message" id="telegramMessage" readonly aria-label="Telegramga yuboriladigan xabar"></textarea>
+                        <a class="btn" id="telegramBtn" href="https://t.me/AbubakrSiddiq7777" target="_blank" rel="noopener" data-i18n="telegramButton">Telegramda to‘lov va chekni yuborish</a>
+
+            <div class="telegram-status" id="telegramStatus" aria-live="polite"></div>
+          </div>
+                    <div class="access-panel">
+            <strong data-i18n="accessTitle">Yuklab olish kodi</strong>
+            <p data-i18n="accessDescription">To‘lov qilgan mijoz chek tasdiqlangach kod oladi. Platforma egasi uchun to‘lov talab qilinmaydi — egaga maxsus bepul kod admin tomonidan beriladi. Kodni shu yerga kiriting.</p>
+            <div class="access-row">
+              <input id="accessCode" type="text" autocomplete="one-time-code" placeholder="Tasdiqlash kodi" aria-label="Tasdiqlash kodi" data-i18n-placeholder="codePlaceholder" data-i18n-aria="codePlaceholder">
+              <button id="verifyCodeBtn" type="button" data-i18n="verifyCode">Kodni tekshirish</button>
+            </div>
+            <div class="access-status" id="accessStatus" aria-live="polite"></div>
+          </div>
+          <div class="button-row">
+            <button class="btn btn-save" id="saveBtn" type="button" data-i18n="saveDraft">Arizani saqlash</button>
+            <button class="btn btn-download" id="downloadBtn" type="button" disabled data-i18n="download">Matnni yuklab olish</button>
+          </div>
+        </div>
+        <div>
+                    <h2 data-i18n="previewTitle">Ariza loyihasi</h2>
+
+          <div class="preview" id="preview" aria-live="polite"></div>
+        </div>
+      </section>
     </div>
-    <button onclick="generateDoc()">Arizani shakllantirish</button>
 
-    <div class="result" id="output">
-        Bu yerda tayyor ariza matni paydo bo'ladi.
+    <aside class="side-panel">
+            <span class="side-badge">ARIZA.AI.UZ</span>
+      <h2 data-i18n="sideTitle">Huquqiy murojaatni tayyorlash</h2>
+      <p data-i18n="sideText">Tanlangan xizmat va kiritgan ma’lumotlaringiz asosida ariza loyihasi shakllantiriladi.</p>
+      <div class="side-box"><strong data-i18n="sideOfferTitle">Imtiyozli tarif</strong><span data-i18n="sideOffer">I–II guruh nogironligi bo‘lgan shaxslar va ularning qarovchilari uchun: juma kuni bepul, boshqa kunlari 50% chegirma.</span></div>
+
+            <a href="tel:+998995536440" data-i18n="sideContact">Bog‘lanish: +998 99 553 64 40</a>
+
+    </aside>
+  </main>
+
+  <footer>© <span id="year"></span> <span data-i18n="footerText">ARIZA.AI.UZ — Onlayn ariza xizmati va fuqarolar kabineti</span></footer>
+
+  <div class="modal" id="cabinetModal" role="dialog" aria-modal="true" aria-labelledby="cabinetTitle">
+    <div class="modal-box">
+      <button class="close-btn" id="closeModal" type="button" aria-label="Yopish">×</button>
+            <h2 id="cabinetTitle" data-i18n="savedApplications">Saqlangan arizalar</h2>
+
+      <div id="historyList"></div>
     </div>
-</div>
+  </div>
 
-<script>
-    function generateDoc() {
-        const name = document.getElementById('fullName').value;
-        const type = document.getElementById('docType').value;
-        const output = document.getElementById('output');
-
-        if (!name.trim()) {
-            alert('Iltimos, FISh kiriting!');
-            return;
+  <script>
+    (() => {
+      const services = {
+        kredit: { name: 'Kredit ta’tili olish', price: 80000 },
+        gai: { name: 'Avto jarima bo‘yicha shikoyat', price: 50000 },
+        sud: { name: 'Sudga da’vo arizasi', price: 120000 },
+        prokuratura: { name: 'Prokuraturaga shikoyat', price: 150000 },
+        maslahat: { name: 'Shaxsiy huquqiy tahlil', price: 100000 }
+      };
+      const $ = id => document.getElementById(id);
+      const fields = ['fio', 'phone', 'recipient', 'details'];
+            let selectedService = 'kredit';
+      let currentLanguage = ['uz', 'ru', 'en'].includes(localStorage.getItem('arizaLanguage')) ? localStorage.getItem('arizaLanguage') : 'uz';
+      const translations = {
+        uz: {
+          service_kredit:'Kredit ta’tili olish',service_gai:'Avto jarima bo‘yicha shikoyat',service_sud:'Sudga da’vo arizasi',service_prokuratura:'Prokuraturaga shikoyat',service_maslahat:'Shaxsiy huquqiy tahlil',
+          phoneLink:'Tel: +998 99 553 64 40', cabinet:'Shaxsiy kabinet', heroTitle:'AI asosidagi onlayn ariza xizmati va fuqarolar kabineti', heroText:'Kerakli xizmatni tanlang, ma’lumotlaringizni kiriting va ariza loyihasini tayyorlang. Tayyor matnni saqlashingiz yoki yuklab olishingiz mumkin.',
+          svcKredit:'1. Kredit ta’tili olish',svcKreditText:'Kredit muddatini uzaytirish va to‘lov shartlarini qayta ko‘rib chiqish bo‘yicha murojaat.',svcGai:'2. Avto jarima bo‘yicha shikoyat',svcGaiText:'Yo‘l harakati jarimasi yuzasidan shikoyat loyihasi.',svcSud:'3. Sudga da’vo arizasi',svcSudText:'Fuqarolik nizosi bo‘yicha da’vo arizasi loyihasi.',svcProk:'4. Prokuraturaga shikoyat',svcProkText:'Huquq buzilishi yuzasidan murojaat loyihasi.',svcAdvice:'5. Shaxsiy huquqiy tahlil',svcAdviceText:'Vaziyatingiz bo‘yicha huquqiy tahlil va murojaat loyihasi.',
+          formTitle:'Ma’lumotlarni kiriting',notice:'Ariza loyihasi kiritgan ma’lumotlaringiz asosida avtomatik yangilanadi. Yuborishdan oldin matnni tekshiring.',discountText:'I yoki II guruh nogironligi bo‘lgan shaxsman yoki shunday shaxsning qarovchisiman. Boshqa kunlari 50% chegirma, juma kuni bepul.',fioLabel:'Ism, familiya va otasining ismi',fioPlaceholder:'Masalan: Karimov Sardor Aliyevich',phoneLabel:'Telefon raqamingiz',recipientLabel:'Ariza yuboriladigan tashkilot',recipientPlaceholder:'Masalan: tuman fuqarolik sudi',detailsLabel:'Vaziyatni batafsil bayon qiling',detailsPlaceholder:'Muammo, muhim sanalar va so‘rovingizni yozing...',
+          paymentTitle:'To‘lov uchun karta ma’lumotlari',cardNumber:'Karta raqami:',cardOwner:'Karta egasi:',paymentAmountLabel:'To‘lov summasi:',copy:'Nusxalash',copyAmount:'Summani nusxalash',paymentStepsTitle:'Karta orqali qo‘lda to‘lov qilish tartibi',paymentStep1:'Karta raqami va to‘lov summasini nusxalab, bankingiz ilovasidan o‘tkazma qiling.',paymentStep2:'Telegramda admin bilan bog‘lanib, chek rasmini yuboring.',paymentStep3:'Admin to‘lovni tasdiqlagach, yuklab olish kodini beradi. Kodni pastdagi maydonga kiriting.',telegramContact:'To‘lovni tasdiqlash uchun Telegram:',noteLabel:'Eslatma:',paymentNote:'to‘lov avtomatik olinmaydi yoki tekshirilmaydi; chek admin tomonidan qo‘lda tasdiqlanadi.',freeNote:'Bugun imtiyozli xizmat bepul. Telegram orqali bepul yuklab olish kodini so‘rang.',telegramButton:'Telegramda to‘lov va chekni yuborish',accessTitle:'Yuklab olish kodi',accessDescription:'To‘lov qilgan mijoz chek tasdiqlangach kod oladi. Platforma egasi uchun to‘lov talab qilinmaydi — egaga maxsus bepul kod admin tomonidan beriladi. Kodni shu yerga kiriting.',codePlaceholder:'Tasdiqlash kodi',verifyCode:'Kodni tekshirish',saveDraft:'Arizani saqlash',download:'Matnni yuklab olish',previewTitle:'Ariza loyihasi',sideTitle:'Huquqiy murojaatni tayyorlash',sideText:'Tanlangan xizmat va kiritgan ma’lumotlaringiz asosida ariza loyihasi shakllantiriladi.',sideOfferTitle:'Imtiyozli tarif',sideOffer:'I–II guruh nogironligi bo‘lgan shaxslar va ularning qarovchilari uchun: juma kuni bepul, boshqa kunlari 50% chegirma.',sideContact:'Bog‘lanish: +998 99 553 64 40',savedApplications:'Saqlangan arizalar',footerText:'ARIZA.AI.UZ — Onlayn ariza xizmati va fuqarolar kabineti',payment:'To‘lov',freeToday:'Bugun bepul',standardPrice:'Standart tarif.',fridayDiscount:'Juma kungi imtiyoz: 100% chegirma.',halfDiscount:'Imtiyozli tarif: 50% chegirma.',freeTelegram:'Telegramda bepul kodni so‘rash',paymentTelegram:'Telegramda to‘lov va chekni yuborish',draftSaved:'Saqlandi',saveDraftButton:'Arizani saqlash',codeValid:'Kod tasdiqlandi. Endi hujjatni yuklab olishingiz mumkin.',codeInvalid:'Kod noto‘g‘ri. Kiritilgan kodni tekshiring.',copyDone:'Nusxalandi',telegramCopied:'Xabar nusxalandi. Telegram chatiga joylab, chekni ilova qilib yuboring.',telegramFallback:'Xabarni yuqoridagi maydondan nusxalab, Telegramga yuboring.',emptyDrafts:'Hozircha saqlangan arizalar yo‘q.',openDraft:'Ochish',document:'ARIZA',applicant:'Ariza beruvchi:',phone:'Telefon:',service:'Xizmat turi:',request:'Yuqoridagilarni inobatga olib, murojaatimni ko‘rib chiqishingizni so‘rayman.',date:'Sana:',signature:'Imzo:',missingDetails:'Vaziyat tafsilotlari kiritilmagan.',blank:'________________________',friday:'Bugun juma'
+        },
+        ru: {
+          service_kredit:'Кредитные каникулы',service_gai:'Обжалование штрафа ГИБДД',service_sud:'Исковое заявление в суд',service_prokuratura:'Жалоба в прокуратуру',service_maslahat:'Индивидуальный правовой анализ',
+          phoneLink:'Тел.: +998 99 553 64 40',cabinet:'Личный кабинет',heroTitle:'Онлайн-сервис заявлений на основе ИИ и кабинет гражданина',heroText:'Выберите услугу, введите данные и подготовьте проект заявления. Готовый текст можно сохранить или скачать.',
+          svcKredit:'1. Кредитные каникулы',svcKreditText:'Обращение о продлении срока кредита и пересмотре условий платежа.',svcGai:'2. Обжалование штрафа ГИБДД',svcGaiText:'Проект жалобы на штраф за нарушение правил дорожного движения.',svcSud:'3. Исковое заявление в суд',svcSudText:'Проект искового заявления по гражданскому спору.',svcProk:'4. Жалоба в прокуратуру',svcProkText:'Проект обращения по факту нарушения прав.',svcAdvice:'5. Индивидуальный правовой анализ',svcAdviceText:'Правовой анализ вашей ситуации и проект обращения.',
+          formTitle:'Введите данные',notice:'Проект заявления автоматически обновляется на основе введённых данных. Проверьте текст перед отправкой.',discountText:'Я являюсь лицом с инвалидностью I или II группы либо ухаживаю за таким лицом. В остальные дни скидка 50%, по пятницам бесплатно.',fioLabel:'Имя, фамилия и отчество',fioPlaceholder:'Например: Иванов Иван Иванович',phoneLabel:'Ваш номер телефона',recipientLabel:'Организация, куда направляется заявление',recipientPlaceholder:'Например: районный гражданский суд',detailsLabel:'Подробно опишите ситуацию',detailsPlaceholder:'Опишите проблему, важные даты и вашу просьбу...',
+          paymentTitle:'Данные карты для оплаты',cardNumber:'Номер карты:',cardOwner:'Владелец карты:',paymentAmountLabel:'Сумма оплаты:',copy:'Копировать',copyAmount:'Копировать сумму',paymentStepsTitle:'Порядок оплаты картой вручную',paymentStep1:'Скопируйте номер карты и сумму, затем переведите деньги через приложение банка.',paymentStep2:'Свяжитесь с администратором в Telegram и отправьте фото чека.',paymentStep3:'После подтверждения оплаты администратор выдаст код для скачивания. Введите его ниже.',telegramContact:'Для подтверждения оплаты Telegram:',noteLabel:'Примечание:',paymentNote:'оплата не списывается и не проверяется автоматически; чек подтверждается администратором вручную.',freeNote:'Сегодня услуга по льготе бесплатна. Запросите бесплатный код для скачивания через Telegram.',telegramButton:'Отправить оплату и чек в Telegram',accessTitle:'Код для скачивания',accessDescription:'После подтверждения чека клиент получает код. Владельцу платформы оплата не требуется — специальный бесплатный код выдаёт администратор. Введите код здесь.',codePlaceholder:'Код подтверждения',verifyCode:'Проверить код',saveDraft:'Сохранить заявление',download:'Скачать текст',previewTitle:'Проект заявления',sideTitle:'Подготовка юридического обращения',sideText:'Проект заявления формируется на основе выбранной услуги и введённых данных.',sideOfferTitle:'Льготный тариф',sideOffer:'Для лиц с инвалидностью I–II группы и их опекунов: по пятницам бесплатно, в остальные дни скидка 50%.',sideContact:'Связаться: +998 99 553 64 40',savedApplications:'Сохранённые заявления',footerText:'ARIZA.AI.UZ — онлайн-сервис заявлений и личный кабинет гражданина',payment:'Оплата',freeToday:'Сегодня бесплатно',standardPrice:'Стандартный тариф.',fridayDiscount:'Пятничная льгота: скидка 100%.',halfDiscount:'Льготный тариф: скидка 50%.',freeTelegram:'Запросить бесплатный код в Telegram',paymentTelegram:'Отправить оплату и чек в Telegram',draftSaved:'Сохранено',saveDraftButton:'Сохранить заявление',codeValid:'Код подтверждён. Теперь можно скачать документ.',codeInvalid:'Неверный код. Проверьте введённый код.',copyDone:'Скопировано',telegramCopied:'Сообщение скопировано. Вставьте его в чат Telegram и приложите чек.',telegramFallback:'Скопируйте сообщение из поля выше и отправьте в Telegram.',emptyDrafts:'Сохранённых заявлений пока нет.',openDraft:'Открыть',document:'ЗАЯВЛЕНИЕ',applicant:'Заявитель:',phone:'Телефон:',service:'Услуга:',request:'Прошу рассмотреть моё обращение с учётом изложенного выше.',date:'Дата:',signature:'Подпись:',missingDetails:'Подробности ситуации не указаны.',blank:'________________________',friday:'Сегодня пятница'
+        },
+        en: {
+          service_kredit:'Loan repayment holiday',service_gai:'Traffic fine appeal',service_sud:'Court claim',service_prokuratura:'Complaint to the prosecutor',service_maslahat:'Personal legal analysis',
+          phoneLink:'Phone: +998 99 553 64 40',cabinet:'Personal account',heroTitle:'AI-powered online application service and citizen account',heroText:'Choose a service, enter your details and prepare an application draft. You can save or download the completed text.',
+          svcKredit:'1. Loan repayment holiday',svcKreditText:'Request to extend a loan term and review repayment conditions.',svcGai:'2. Traffic fine appeal',svcGaiText:'Draft appeal against a traffic fine.',svcSud:'3. Court claim',svcSudText:'Draft claim for a civil dispute.',svcProk:'4. Complaint to the prosecutor',svcProkText:'Draft complaint regarding a rights violation.',svcAdvice:'5. Personal legal analysis',svcAdviceText:'Legal analysis of your situation and a draft application.',
+          formTitle:'Enter your details',notice:'The application draft updates automatically based on your information. Review the text before submitting.',discountText:'I have a group I or II disability, or care for someone who does. 50% off on other days; free on Fridays.',fioLabel:'Full name',fioPlaceholder:'For example: John Smith',phoneLabel:'Your phone number',recipientLabel:'Organization receiving the application',recipientPlaceholder:'For example: district civil court',detailsLabel:'Describe the situation in detail',detailsPlaceholder:'Describe the issue, important dates and what you are requesting...',
+          paymentTitle:'Card details for payment',cardNumber:'Card number:',cardOwner:'Cardholder:',paymentAmountLabel:'Payment amount:',copy:'Copy',copyAmount:'Copy amount',paymentStepsTitle:'How to pay manually by card',paymentStep1:'Copy the card number and amount, then make a transfer in your banking app.',paymentStep2:'Contact the admin on Telegram and send a photo of the receipt.',paymentStep3:'After confirming the payment, the admin will provide a download code. Enter it below.',telegramContact:'For payment confirmation on Telegram:',noteLabel:'Note:',paymentNote:'payments are not collected or checked automatically; the admin verifies receipts manually.',freeNote:'The eligible service is free today. Request a free download code via Telegram.',telegramButton:'Send payment details and receipt on Telegram',accessTitle:'Download code',accessDescription:'After the receipt is confirmed, the customer receives a code. The platform owner does not need to pay—the admin provides a special free code. Enter the code here.',codePlaceholder:'Verification code',verifyCode:'Verify code',saveDraft:'Save application',download:'Download text',previewTitle:'Application draft',sideTitle:'Prepare a legal application',sideText:'An application draft is created from your selected service and details.',sideOfferTitle:'Discounted rate',sideOffer:'For people with group I–II disabilities and their caregivers: free on Fridays, 50% off on other days.',sideContact:'Contact: +998 99 553 64 40',savedApplications:'Saved applications',footerText:'ARIZA.AI.UZ — online application service and citizen account',payment:'Payment',freeToday:'Free today',standardPrice:'Standard rate.',fridayDiscount:'Friday benefit: 100% discount.',halfDiscount:'Discounted rate: 50% off.',freeTelegram:'Request a free code on Telegram',paymentTelegram:'Send payment details and receipt on Telegram',draftSaved:'Saved',saveDraftButton:'Save application',codeValid:'Code verified. You can now download the document.',codeInvalid:'Invalid code. Please check the code.',copyDone:'Copied',telegramCopied:'Message copied. Paste it into the Telegram chat and attach your receipt.',telegramFallback:'Copy the message from the field above and send it on Telegram.',emptyDrafts:'No saved applications yet.',openDraft:'Open',document:'APPLICATION',applicant:'Applicant:',phone:'Phone:',service:'Service:',request:'Please review my application in light of the above.',date:'Date:',signature:'Signature:',missingDetails:'Situation details were not provided.',blank:'________________________',friday:'Today is Friday'
         }
+      };
+      function t(key) { return translations[currentLanguage][key] || translations.uz[key] || key; }
+      function applyLanguage() {
+        document.documentElement.lang = currentLanguage;
+        document.querySelectorAll('[data-i18n]').forEach(element => { element.textContent = t(element.dataset.i18n); });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(element => { element.placeholder = t(element.dataset.i18nPlaceholder); });
+        document.querySelectorAll('[data-i18n-aria]').forEach(element => { element.setAttribute('aria-label', t(element.dataset.i18nAria)); });
+        $('languageSelect').value = currentLanguage;
+        document.querySelectorAll('.service').forEach(button => {
+          const price = services[button.dataset.service].price;
+          button.querySelector('.service-price').textContent = money(price);
+        });
+        update();
+      }
+      const money = amount => new Intl.NumberFormat(currentLanguage === 'uz' ? 'uz-UZ' : currentLanguage === 'ru' ? 'ru-RU' : 'en-US').format(amount) + (currentLanguage === 'uz' ? ' so‘m' : currentLanguage === 'ru' ? ' сум' : ' UZS');
 
-        const date = new Date().toLocaleDateString('uz-UZ');
-        const text = `ARIZA
+      // Demo uchun: haqiqiy maxfiy kodni statik JavaScript ichida saqlamang.
+      const ACCESS_CODES = new Set(['ARIZA-DEMO-2025']);
+      const todayIsFriday = () => new Date().getDay() === 5;
 
-Men, ${name}, ushbu ariza orqali ${type.toLowerCase()}ligimni ma'lum qilaman.
+            function getPrice() {
+        const base = services[selectedService].price;
+        if (!$('eligible').checked) return { amount: base, note: t('standardPrice') };
+        if (todayIsFriday()) return { amount: 0, note: t('fridayDiscount') };
+        return { amount: Math.round(base / 2), note: t('halfDiscount') };
+      }
 
-Sana: ${date}
-Imzo: ____________`;
 
-        output.textContent = text;
-    }
-</script>
+            function makeDocument() {
+        const name = $('fio').value.trim() || t('blank');
+        const recipient = $('recipient').value.trim() || t('blank');
+        const details = $('details').value.trim() || t('missingDetails');
+        const phone = $('phone').value.trim() || t('blank');
+        const serviceName = translations[currentLanguage][`service_${selectedService}`] || services[selectedService].name;
+        return `${recipient}\n\n${t('applicant')} ${name}\n${t('phone')} ${phone}\n\n${t('document')}\n\n${t('service')} ${serviceName}\n\n${details}\n\n${t('request')}\n\n${t('date')} ${new Date().toLocaleDateString(currentLanguage === 'uz' ? 'uz-UZ' : currentLanguage === 'ru' ? 'ru-RU' : 'en-US')}\n${t('signature')} ____________________`;
+      }
 
+
+      function update() {
+        const price = getPrice();
+        $('preview').textContent = makeDocument();
+        $('finalPrice').textContent = money(price.amount);
+        $('discountNote').textContent = price.note;
+                $('priceTitle').textContent = price.amount === 0 ? t('freeToday') : t('payment');
+
+        $('paymentAmount').textContent = money(price.amount);
+        const isFree = price.amount === 0;
+        $('paymentDetails').hidden = isFree;
+        $('paymentInstructions').hidden = isFree;
+        $('paymentNote').hidden = isFree;
+        $('freePaymentNote').hidden = !isFree;
+        $('telegramBtn').textContent = isFree ? t('freeTelegram') : t('paymentTelegram');
+                const serviceName = translations[currentLanguage][`service_${selectedService}`] || services[selectedService].name;
+        const greeting = currentLanguage === 'uz' ? 'Assalomu alaykum.' : currentLanguage === 'ru' ? 'Здравствуйте.' : 'Hello.';
+        const nameLabel = currentLanguage === 'uz' ? 'F.I.Sh.:' : currentLanguage === 'ru' ? 'Ф.И.О.:' : 'Full name:';
+        const phoneLabel = t('phone');
+        const missing = currentLanguage === 'uz' ? 'kiritilmagan' : currentLanguage === 'ru' ? 'не указано' : 'not provided';
+        $('telegramMessage').value = isFree
+          ? `${greeting} ${serviceName} ${currentLanguage === 'uz' ? 'xizmati bugun imtiyoz bo‘yicha bepul. Yuklab olish kodini yuborishingizni so‘rayman.' : currentLanguage === 'ru' ? 'сегодня предоставляется бесплатно по льготе. Прошу отправить код для скачивания.' : 'service is free today under the discount. Please send me a download code.'}\n${nameLabel} ${$('fio').value.trim() || missing}\n${phoneLabel}: ${$('phone').value.trim() || missing}`
+          : `${greeting} ${currentLanguage === 'uz' ? `${serviceName} xizmati bo‘yicha to‘lov qildim.` : currentLanguage === 'ru' ? `Я оплатил(а) услугу «${serviceName}».` : `I have paid for the ${serviceName} service.`}\n${currentLanguage === 'uz' ? 'To‘lov summasi' : currentLanguage === 'ru' ? 'Сумма оплаты' : 'Payment amount'}: ${money(price.amount)}\n${t('cardNumber')} ${$('paymentCard').textContent}\n${nameLabel} ${$('fio').value.trim() || missing}\n${phoneLabel}: ${$('phone').value.trim() || missing}\n${currentLanguage === 'uz' ? 'Chekni tasdiqlab, yuklab olish kodini yuborishingizni so‘rayman.' : currentLanguage === 'ru' ? 'Прошу подтвердить чек и отправить код для скачивания.' : 'Please verify the receipt and send me a download code.'}`;
+
+                $('dayIndicator').textContent = todayIsFriday() ? t('friday') : new Date().toLocaleDateString(currentLanguage === 'uz' ? 'uz-UZ' : currentLanguage === 'ru' ? 'ru-RU' : 'en-US', { weekday: 'long' });
+
+      }
+
+      document.querySelectorAll('.service').forEach(button => {
+        button.addEventListener('click', () => {
+          selectedService = button.dataset.service;
+          document.querySelectorAll('.service').forEach(item => item.classList.toggle('selected', item === button));
+          update();
+        });
+      });
+      fields.forEach(id => $(id).addEventListener('input', update));
+      $('eligible').addEventListener('change', update);
+            document.querySelectorAll('.copy-payment').forEach(button => {
+        button.addEventListener('click', async () => {
+          const originalLabel = button.dataset.originalLabel || button.textContent;
+          button.dataset.originalLabel = originalLabel;
+          const value = $(button.dataset.copy).textContent.trim();
+          try {
+            await navigator.clipboard.writeText(value);
+            button.textContent = t('copyDone');
+          } catch (error) {
+            const helper = document.createElement('textarea');
+            helper.value = value;
+            helper.setAttribute('readonly', '');
+            helper.style.position = 'fixed';
+            helper.style.opacity = '0';
+            document.body.appendChild(helper);
+            helper.select();
+            document.execCommand('copy');
+            helper.remove();
+            button.textContent = t('copyDone');
+          }
+          setTimeout(() => { button.textContent = originalLabel; }, 1500);
+        });
+      });
+      $('telegramBtn').addEventListener('click', () => {
+        const message = $('telegramMessage');
+        message.select();
+        message.setSelectionRange(0, message.value.length);
+                $('telegramStatus').textContent = t('telegramCopied');
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(message.value).catch(() => {
+                        $('telegramStatus').textContent = t('telegramFallback');
+
+          });
+        }
+      });
+      $('year').textContent = new Date().getFullYear();
+
+      $('saveBtn').addEventListener('click', () => {
+        const draft = { id: Date.now(), service: selectedService, values: Object.fromEntries(fields.map(id => [id, $(id).value])), created: new Date().toLocaleString('uz-UZ') };
+        try {
+          const drafts = JSON.parse(localStorage.getItem('arizaDrafts') || '[]');
+          drafts.unshift(draft);
+          localStorage.setItem('arizaDrafts', JSON.stringify(drafts.slice(0, 30)));
+                    $('saveBtn').textContent = t('draftSaved');
+          setTimeout(() => { $('saveBtn').textContent = t('saveDraftButton'); }, 1500);
+
+        } catch (error) {
+          alert('Arizani saqlab bo‘lmadi. Brauzer xotirasi cheklangan bo‘lishi mumkin.');
+        }
+      });
+
+      $('verifyCodeBtn').addEventListener('click', () => {
+        const code = $('accessCode').value.trim().toUpperCase();
+        const status = $('accessStatus');
+        const isValid = ACCESS_CODES.has(code);
+        $('downloadBtn').disabled = !isValid;
+        status.textContent = isValid
+          ? t('codeValid')
+          : t('codeInvalid');
+      });
+      $('accessCode').addEventListener('input', () => {
+        $('downloadBtn').disabled = true;
+        $('accessStatus').textContent = '';
+      });
+
+      $('downloadBtn').addEventListener('click', () => {
+        if ($('downloadBtn').disabled) return;
+        const blob = new Blob([makeDocument()], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'ariza.txt';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      function openCabinet() {
+        const list = $('historyList');
+        let drafts = [];
+        try { drafts = JSON.parse(localStorage.getItem('arizaDrafts') || '[]'); } catch (error) { drafts = []; }
+        list.replaceChildren();
+        if (!drafts.length) {
+          const empty = document.createElement('p');
+          empty.className = 'empty';
+                    empty.textContent = t('emptyDrafts');
+
+          list.appendChild(empty);
+        } else {
+          drafts.forEach(draft => {
+            const item = document.createElement('div');
+            item.className = 'history-item';
+            const description = document.createElement('div');
+            const title = document.createElement('strong');
+                        title.textContent = translations[currentLanguage][`service_${draft.service}`] || services[draft.service]?.name || 'Ariza';
+
+            const date = document.createElement('small');
+            date.textContent = draft.created || '';
+            description.append(title, date);
+            const load = document.createElement('button');
+            load.type = 'button';
+                        load.textContent = t('openDraft');
+
+            load.addEventListener('click', () => {
+              selectedService = services[draft.service] ? draft.service : 'kredit';
+              document.querySelectorAll('.service').forEach(button => button.classList.toggle('selected', button.dataset.service === selectedService));
+              fields.forEach(id => { $(id).value = draft.values?.[id] || ''; });
+              $('cabinetModal').classList.remove('open');
+              update();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            item.append(description, load);
+            list.appendChild(item);
+          });
+        }
+        $('cabinetModal').classList.add('open');
+      }
+            $('languageSelect').addEventListener('change', event => {
+        currentLanguage = translations[event.target.value] ? event.target.value : 'uz';
+        try { localStorage.setItem('arizaLanguage', currentLanguage); } catch (error) {}
+        applyLanguage();
+      });
+      $('languageSelect').addEventListener('change', event => {
+        currentLanguage = event.target.value;
+        try { localStorage.setItem('arizaLanguage', currentLanguage); } catch (error) {}
+        applyLanguage();
+      });
+      $('cabBtn').addEventListener('click', openCabinet);
+
+      $('closeModal').addEventListener('click', () => $('cabinetModal').classList.remove('open'));
+      $('cabinetModal').addEventListener('click', event => {
+        if (event.target === $('cabinetModal')) $('cabinetModal').classList.remove('open');
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') $('cabinetModal').classList.remove('open');
+      });
+            applyLanguage();
+    })();
+
+  </script>
 </body>
 </html>
-```
