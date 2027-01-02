@@ -1,5 +1,11 @@
-FROM nginx:alpine
+FROM python:3.12-slim
 
-COPY index.html styles.css script.js /usr/share/nginx/html/
+WORKDIR /app
 
-EXPOSE 80
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py index.html ./
+
+EXPOSE 5000
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
