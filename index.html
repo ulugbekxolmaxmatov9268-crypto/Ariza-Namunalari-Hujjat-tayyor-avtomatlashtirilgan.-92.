@@ -26,7 +26,9 @@
     .hero p { max-width:760px; margin:auto; color:#e2e8f0; }
     .camera-ad { width:min(1200px,calc(100% - 40px)); margin:22px auto 48px; padding:25px 30px; display:flex; justify-content:space-between; align-items:center; gap:22px; overflow:hidden; position:relative; border-radius:16px; color:white; background:linear-gradient(115deg,#071a33,#164e63 62%,#0f766e); box-shadow:0 12px 28px #0f294a26; }
     .camera-ad::after { content:"📹"; position:absolute; right:26%; top:-38px; font-size:150px; opacity:.11; transform:rotate(-12deg); pointer-events:none; }
-    .camera-ad-copy { position:relative; z-index:1; max-width:720px; }
+    .camera-ad-copy { position:relative; z-index:1; flex:1; max-width:720px; }
+    .camera-visual { position:relative; z-index:1; flex:none; width:190px; }
+    .camera-visual svg { display:block; width:100%; height:auto; filter:drop-shadow(0 8px 12px #00131f55); }
     .camera-ad-tag { display:inline-block; margin-bottom:8px; padding:4px 10px; border:1px solid #99f6e455; border-radius:20px; color:#99f6e4; font-size:12px; font-weight:700; }
     .camera-ad h2 { margin:0 0 7px; font-size:clamp(20px,3vw,27px); }
     .camera-ad p { margin:0; color:#dbeafe; font-size:14px; }
@@ -97,7 +99,7 @@
     .history-item button { border:0; border-radius:6px; padding:7px 9px; color:white; background:var(--navy); }
     .empty { color:#64748b; }
     @media(max-width:900px) { .layout { grid-template-columns:1fr; } .side-panel { position:static; } }
-    @media(max-width:680px) { .camera-ad { width:calc(100% - 28px); padding:20px; align-items:flex-start; flex-direction:column; margin:16px auto 42px; } .camera-ad::after { right:8px; font-size:110px; } .camera-ad a { width:100%; text-align:center; } .workspace { grid-template-columns:1fr; padding:17px; } .header-right { width:100%; } .button-row { grid-template-columns:1fr; } }
+    @media(max-width:680px) { .camera-ad { width:calc(100% - 28px); padding:20px; align-items:flex-start; flex-direction:column; margin:16px auto 42px; } .camera-ad::after { right:8px; font-size:110px; } .camera-visual { width:min(260px,100%); align-self:center; } .camera-ad a { width:100%; text-align:center; } .workspace { grid-template-columns:1fr; padding:17px; } .header-right { width:100%; } .button-row { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -120,13 +122,43 @@
 
   </section>
 
-  <section class="camera-ad" aria-label="Videokuzatuv reklamasi">
+  <section class="camera-ad" aria-label="Videokuzatuv kameralarini o‘rnatish xizmati">
     <div class="camera-ad-copy">
-      <span class="camera-ad-tag">REKLAMA UCHUN JOY</span>
-      <h2>Videokuzatuv kameralarini reklama qiling</h2>
-      <p>Kamera va xavfsizlik tizimlari xizmatlaringizni shu yerda tanishtiring. Reklama matni, rasm va aloqa ma’lumotlarini o‘zingiznikiga almashtiring.</p>
+      <span class="camera-ad-tag">O‘RNATISH VA TEXNIK YORDAM</span>
+      <h2>Videokuzatuv kameralarini o‘rnatamiz</h2>
+      <p>Avtonom, Wi-Fi, SIM-kartali va batareyali kameralarni o‘rnatish hamda sozlash xizmatlari. Qarshi shahri va Qashqadaryo viloyati bo‘ylab ishlaymiz. Telefon orqali masofaviy texnik yordam ham ko‘rsatamiz.</p>
     </div>
-    <a href="tel:+998995536440">Reklama bo‘yicha bog‘lanish</a>
+    <div class="camera-visual">
+      <svg viewBox="0 0 240 180" role="img" aria-label="Ayol telefondan uyini videokamera orqali kuzatmoqda" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="room" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9f4ee"/><stop offset="1" stop-color="#a7d9d0"/></linearGradient>
+          <linearGradient id="phone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#263b57"/><stop offset="1" stop-color="#0f294a"/></linearGradient>
+        </defs>
+        <rect x="5" y="8" width="230" height="164" rx="22" fill="url(#room)"/>
+        <circle cx="205" cy="38" r="17" fill="#fef08a" opacity=".9"/>
+        <rect x="23" y="27" width="89" height="67" rx="8" fill="#f8fafc"/>
+        <rect x="29" y="33" width="77" height="55" rx="4" fill="#9bd8ed"/>
+        <path d="M29 75l22-21 15 13 13-11 27 25H29z" fill="#64a88c"/>
+        <path d="M27 98h101v46H27z" rx="10" fill="#d99f7d"/>
+        <path d="M19 139h120v15H19z" rx="7" fill="#b97961"/>
+        <path d="M158 48h23l11-9h20v8h-13l-10 9h-31z" fill="#f8fafc" stroke="#0f294a" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="202" cy="43" r="4" fill="#38bdf8"/>
+        <path d="M174 56l-7 13M189 58l5 13" stroke="#0f294a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M136 167c2-30 16-49 39-49s36 19 39 49" fill="#f3b28d"/>
+        <path d="M151 136c2-16 9-24 24-24s23 9 24 24l-8 21h-32z" fill="#fb7185"/>
+        <ellipse cx="174" cy="91" rx="22" ry="27" fill="#e9aa83"/>
+        <path d="M152 91c-2-22 8-34 25-34 17 0 25 11 22 30-6-3-11-9-14-15-8 8-18 12-33 12z" fill="#3b2b2b"/>
+        <path d="M159 88c4-2 7-2 10 0M179 88c4-2 7-2 10 0" fill="none" stroke="#55382f" stroke-width="2" stroke-linecap="round"/>
+        <path d="M169 101c4 3 8 3 12 0" fill="none" stroke="#a64f4f" stroke-width="2" stroke-linecap="round"/>
+        <path d="M151 131c-11 1-18 7-23 18l-11-6 8-19c5-10 15-14 27-13z" fill="#e9aa83"/>
+        <rect x="109" y="116" width="24" height="39" rx="5" transform="rotate(-12 109 116)" fill="url(#phone)"/>
+        <rect x="113" y="121" width="16" height="27" rx="2" transform="rotate(-12 113 121)" fill="#d7f3f5"/>
+        <circle cx="121" cy="133" r="5" fill="#38bdf8"/>
+        <path d="M117 141l4-5 4 5z" fill="#15803d"/>
+        <circle cx="15" cy="20" r="3" fill="#fff" opacity=".8"/>
+      </svg>
+    </div>
+    <a href="tel:+998995536440">Buyurtma va maslahat uchun qo‘ng‘iroq qiling</a>
   </section>
 
   <main class="layout">
@@ -188,6 +220,8 @@
             <button class="btn btn-save" id="saveBtn" type="button" data-i18n="saveDraft">Arizani saqlash</button>
             <button class="btn btn-download" id="downloadBtn" type="button" disabled data-i18n="download">Matnni yuklab olish</button>
           </div>
+          <button class="btn btn-save" id="sendApplicationBtn" type="button" style="margin-top:9px">Ariza ma’lumotlarini admin Telegramiga yuborish</button>
+          <div class="telegram-status" id="applicationSendStatus" aria-live="polite"></div>
         </div>
         <div>
                     <h2 data-i18n="previewTitle">Ariza loyihasi</h2>
@@ -230,6 +264,7 @@
       };
       const $ = id => document.getElementById(id);
       const fields = ['fio', 'phone', 'recipient', 'details'];
+      const fieldValue = id => String($(id)?.value ?? '').trim();
             let selectedService = 'kredit';
       let currentOrderReference = '';
       let currentLanguage = ['uz', 'ru', 'en'].includes(localStorage.getItem('arizaLanguage')) ? localStorage.getItem('arizaLanguage') : 'uz';
@@ -284,10 +319,10 @@
 
 
             function makeDocument() {
-        const name = $('fio').value.trim() || t('blank');
-        const recipient = $('recipient').value.trim() || t('blank');
-        const details = $('details').value.trim() || t('missingDetails');
-        const phone = $('phone').value.trim() || t('blank');
+        const name = fieldValue('fio') || t('blank');
+        const recipient = fieldValue('recipient') || t('blank');
+        const details = fieldValue('details') || t('missingDetails');
+        const phone = fieldValue('phone') || t('blank');
         const serviceName = translations[currentLanguage][`service_${selectedService}`] || services[selectedService].name;
         return `${recipient}\n\n${t('applicant')} ${name}\n${t('phone')} ${phone}\n\n${t('document')}\n\n${t('service')} ${serviceName}\n\n${details}\n\n${t('request')}\n\n${t('date')} ${new Date().toLocaleDateString(currentLanguage === 'uz' ? 'uz-UZ' : currentLanguage === 'ru' ? 'ru-RU' : 'en-US')}\n${t('signature')} ____________________`;
       }
@@ -315,8 +350,8 @@
         const missing = currentLanguage === 'uz' ? 'kiritilmagan' : currentLanguage === 'ru' ? 'не указано' : 'not provided';
         const orderLine = currentOrderReference ? `\n${currentLanguage === 'uz' ? 'Buyurtma raqami' : currentLanguage === 'ru' ? 'Номер заказа' : 'Order reference'}: ${currentOrderReference}` : '';
         $('telegramMessage').value = isFree
-          ? `${greeting} ${serviceName} ${currentLanguage === 'uz' ? 'xizmati bugun imtiyoz bo‘yicha bepul. Yuklab olish kodini yuborishingizni so‘rayman.' : currentLanguage === 'ru' ? 'сегодня предоставляется бесплатно по льготе. Прошу отправить код для скачивания.' : 'service is free today under the discount. Please send me a download code.'}\n${nameLabel} ${$('fio').value.trim() || missing}\n${phoneLabel}: ${$('phone').value.trim() || missing}${orderLine}`
-          : `${greeting} ${currentLanguage === 'uz' ? `${serviceName} xizmati bo‘yicha to‘lov qildim.` : currentLanguage === 'ru' ? `Я оплатил(а) услугу «${serviceName}».` : `I have paid for the ${serviceName} service.`}\n${currentLanguage === 'uz' ? 'To‘lov summasi' : currentLanguage === 'ru' ? 'Сумма оплаты' : 'Payment amount'}: ${money(price.amount)}\n${t('cardNumber')} ${$('paymentCard').textContent}\n${nameLabel} ${$('fio').value.trim() || missing}\n${phoneLabel}: ${$('phone').value.trim() || missing}\n${currentLanguage === 'uz' ? 'Chekni tasdiqlab, yuklab olish kodini yuborishingizni so‘rayman.' : currentLanguage === 'ru' ? 'Прошу подтвердить чек и отправить код для скачивания.' : 'Please verify the receipt and send me a download code.'}${orderLine}`;
+          ? `${greeting} ${serviceName} ${currentLanguage === 'uz' ? 'xizmati bugun imtiyoz bo‘yicha bepul. Yuklab olish kodini yuborishingizni so‘rayman.' : currentLanguage === 'ru' ? 'сегодня предоставляется бесплатно по льготе. Прошу отправить код для скачивания.' : 'service is free today under the discount. Please send me a download code.'}\n${nameLabel} ${fieldValue('fio') || missing}\n${phoneLabel}: ${fieldValue('phone') || missing}${orderLine}`
+          : `${greeting} ${currentLanguage === 'uz' ? `${serviceName} xizmati bo‘yicha to‘lov qildim.` : currentLanguage === 'ru' ? `Я оплатил(а) услугу «${serviceName}».` : `I have paid for the ${serviceName} service.`}\n${currentLanguage === 'uz' ? 'To‘lov summasi' : currentLanguage === 'ru' ? 'Сумма оплаты' : 'Payment amount'}: ${money(price.amount)}\n${t('cardNumber')} ${$('paymentCard').textContent}\n${nameLabel} ${fieldValue('fio') || missing}\n${phoneLabel}: ${fieldValue('phone') || missing}\n${currentLanguage === 'uz' ? 'Chekni tasdiqlab, yuklab olish kodini yuborishingizni so‘rayman.' : currentLanguage === 'ru' ? 'Прошу подтвердить чек и отправить код для скачивания.' : 'Please verify the receipt and send me a download code.'}${orderLine}`;
         $('telegramBtn').href = `https://t.me/Siddiq7777_bot?text=${encodeURIComponent($('telegramMessage').value)}`;
 
                 $('dayIndicator').textContent = todayIsFriday() ? t('friday') : new Date().toLocaleDateString(currentLanguage === 'uz' ? 'uz-UZ' : currentLanguage === 'ru' ? 'ru-RU' : 'en-US', { weekday: 'long' });
@@ -336,7 +371,7 @@
         button.addEventListener('click', async () => {
           const originalLabel = button.dataset.originalLabel || button.textContent;
           button.dataset.originalLabel = originalLabel;
-          const value = $(button.dataset.copy).textContent.trim();
+          const value = String($(button.dataset.copy)?.textContent ?? '').trim();
           try {
             await navigator.clipboard.writeText(value);
             button.textContent = t('copyDone');
@@ -374,6 +409,35 @@
       });
       $('year').textContent = new Date().getFullYear();
 
+      $('sendApplicationBtn').addEventListener('click', async () => {
+        const button = $('sendApplicationBtn');
+        const status = $('applicationSendStatus');
+        button.disabled = true;
+        status.textContent = 'Yuborilmoqda...';
+        const serviceName = translations[currentLanguage][`service_${selectedService}`] || services[selectedService].name;
+        const payload = {
+          service: serviceName,
+          name: fieldValue('fio'),
+          phone: fieldValue('phone'),
+          recipient: fieldValue('recipient'),
+          details: fieldValue('details'),
+          order_reference: currentOrderReference
+        };
+        try {
+          const response = await fetch('/send-ariza', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          status.textContent = response.ok ? 'Ariza adminga yuborildi.' : (result.message || 'Yuborishda xatolik yuz berdi.');
+        } catch (error) {
+          status.textContent = 'Serverga ulanib bo‘lmadi. Backend sozlamalarini tekshiring.';
+        } finally {
+          button.disabled = false;
+        }
+      });
+
       $('saveBtn').addEventListener('click', () => {
         const draft = { id: Date.now(), service: selectedService, values: Object.fromEntries(fields.map(id => [id, $(id).value])), created: new Date().toLocaleString('uz-UZ') };
         try {
@@ -389,7 +453,7 @@
       });
 
       $('verifyCodeBtn').addEventListener('click', () => {
-        const code = $('accessCode').value.trim().toUpperCase();
+        const code = fieldValue('accessCode').toUpperCase();
         const status = $('accessStatus');
         const isValid = ACCESS_CODES.has(code);
         $('downloadBtn').disabled = !isValid;
