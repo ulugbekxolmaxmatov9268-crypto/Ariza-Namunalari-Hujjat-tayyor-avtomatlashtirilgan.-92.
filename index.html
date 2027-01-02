@@ -167,11 +167,11 @@
                 <li data-i18n="paymentStep3">Admin to‘lovni tasdiqlagach, yuklab olish kodini beradi. Kodni pastdagi maydonga kiriting.</li>
               </ol>
             </div>
-            <p id="telegramContact"><span data-i18n="telegramContact">To‘lovni tasdiqlash uchun Telegram:</span> <a href="https://t.me/AbubakrSiddiq7777" target="_blank" rel="noopener">@AbubakrSiddiq7777</a></p>
+            <p id="telegramContact"><span data-i18n="telegramContact">To‘lovni tasdiqlash uchun Telegram:</span> <a href="https://t.me/Siddiq7777_bot" target="_blank" rel="noopener">@Siddiq7777_bot</a></p>
             <p id="paymentNote"><strong data-i18n="noteLabel">Eslatma:</strong> <span data-i18n="paymentNote">to‘lov avtomatik olinmaydi yoki tekshirilmaydi; chek admin tomonidan qo‘lda tasdiqlanadi.</span></p>
             <p id="freePaymentNote" hidden data-i18n="freeNote">Bugun imtiyozli xizmat bepul. Telegram orqali bepul yuklab olish kodini so‘rang.</p>
             <textarea class="telegram-message" id="telegramMessage" readonly aria-label="Telegramga yuboriladigan xabar"></textarea>
-                        <a class="btn" id="telegramBtn" href="https://t.me/AbubakrSiddiq7777" target="_blank" rel="noopener" data-i18n="telegramButton">Telegramda to‘lov va chekni yuborish</a>
+                        <a class="btn" id="telegramBtn" href="https://t.me/Siddiq7777_bot" target="_blank" rel="noopener" data-i18n="telegramButton">Telegramda to‘lov va chekni yuborish</a>
 
             <div class="telegram-status" id="telegramStatus" aria-live="polite"></div>
           </div>
@@ -317,7 +317,7 @@
         $('telegramMessage').value = isFree
           ? `${greeting} ${serviceName} ${currentLanguage === 'uz' ? 'xizmati bugun imtiyoz bo‘yicha bepul. Yuklab olish kodini yuborishingizni so‘rayman.' : currentLanguage === 'ru' ? 'сегодня предоставляется бесплатно по льготе. Прошу отправить код для скачивания.' : 'service is free today under the discount. Please send me a download code.'}\n${nameLabel} ${$('fio').value.trim() || missing}\n${phoneLabel}: ${$('phone').value.trim() || missing}${orderLine}`
           : `${greeting} ${currentLanguage === 'uz' ? `${serviceName} xizmati bo‘yicha to‘lov qildim.` : currentLanguage === 'ru' ? `Я оплатил(а) услугу «${serviceName}».` : `I have paid for the ${serviceName} service.`}\n${currentLanguage === 'uz' ? 'To‘lov summasi' : currentLanguage === 'ru' ? 'Сумма оплаты' : 'Payment amount'}: ${money(price.amount)}\n${t('cardNumber')} ${$('paymentCard').textContent}\n${nameLabel} ${$('fio').value.trim() || missing}\n${phoneLabel}: ${$('phone').value.trim() || missing}\n${currentLanguage === 'uz' ? 'Chekni tasdiqlab, yuklab olish kodini yuborishingizni so‘rayman.' : currentLanguage === 'ru' ? 'Прошу подтвердить чек и отправить код для скачивания.' : 'Please verify the receipt and send me a download code.'}${orderLine}`;
-        $('telegramBtn').href = `https://t.me/AbubakrSiddiq7777?text=${encodeURIComponent($('telegramMessage').value)}`;
+        $('telegramBtn').href = `https://t.me/Siddiq7777_bot?text=${encodeURIComponent($('telegramMessage').value)}`;
 
                 $('dayIndicator').textContent = todayIsFriday() ? t('friday') : new Date().toLocaleDateString(currentLanguage === 'uz' ? 'uz-UZ' : currentLanguage === 'ru' ? 'ru-RU' : 'en-US', { weekday: 'long' });
 
