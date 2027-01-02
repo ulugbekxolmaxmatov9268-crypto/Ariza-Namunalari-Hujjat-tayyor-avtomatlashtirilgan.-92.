@@ -24,6 +24,16 @@
     .hero { padding:38px 20px 62px; text-align:center; color:white; background:linear-gradient(135deg,var(--navy),var(--blue)); }
     .hero h1 { margin:0 0 10px; font-size:clamp(24px,4vw,34px); }
     .hero p { max-width:760px; margin:auto; color:#e2e8f0; }
+    .camera-ad { width:min(1200px,calc(100% - 40px)); margin:22px auto 48px; padding:25px 30px; display:flex; justify-content:space-between; align-items:center; gap:22px; overflow:hidden; position:relative; border-radius:16px; color:white; background:linear-gradient(115deg,#071a33,#164e63 62%,#0f766e); box-shadow:0 12px 28px #0f294a26; }
+    .camera-ad::after { content:"📹"; position:absolute; right:26%; top:-38px; font-size:150px; opacity:.11; transform:rotate(-12deg); pointer-events:none; }
+    .camera-ad-copy { position:relative; z-index:1; max-width:720px; }
+    .camera-ad-tag { display:inline-block; margin-bottom:8px; padding:4px 10px; border:1px solid #99f6e455; border-radius:20px; color:#99f6e4; font-size:12px; font-weight:700; }
+    .camera-ad h2 { margin:0 0 7px; font-size:clamp(20px,3vw,27px); }
+    .camera-ad p { margin:0; color:#dbeafe; font-size:14px; }
+    .camera-ad a { position:relative; z-index:1; flex:none; padding:11px 16px; border-radius:8px; background:#fef08a; color:#0f294a; font-weight:800; text-decoration:none; }
+    .order-reference { margin:8px 0; padding:10px 12px; border:1px dashed #7dd3fc; border-radius:8px; background:#fff; color:#0f294a; font-size:13px; }
+    .order-reference strong { letter-spacing:1px; }
+    .new-order { margin-top:8px; padding:7px 10px; border:0; border-radius:6px; background:#0f294a; color:#fff; font-weight:700; font-size:12px; }
     .layout { width:min(1240px,100%); margin:-35px auto 48px; padding:0 20px; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:22px; align-items:start; }
     .services { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin-bottom:20px; }
     .service { text-align:left; background:white; border:2px solid transparent; border-top:4px solid var(--navy); border-radius:11px; padding:14px; box-shadow:0 4px 12px #0000000d; }
@@ -87,7 +97,7 @@
     .history-item button { border:0; border-radius:6px; padding:7px 9px; color:white; background:var(--navy); }
     .empty { color:#64748b; }
     @media(max-width:900px) { .layout { grid-template-columns:1fr; } .side-panel { position:static; } }
-    @media(max-width:680px) { .workspace { grid-template-columns:1fr; padding:17px; } .header-right { width:100%; } .button-row { grid-template-columns:1fr; } }
+    @media(max-width:680px) { .camera-ad { width:calc(100% - 28px); padding:20px; align-items:flex-start; flex-direction:column; margin:16px auto 42px; } .camera-ad::after { right:8px; font-size:110px; } .camera-ad a { width:100%; text-align:center; } .workspace { grid-template-columns:1fr; padding:17px; } .header-right { width:100%; } .button-row { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -108,6 +118,15 @@
         <h1 data-i18n="heroTitle">AI asosidagi onlayn ariza xizmati va fuqarolar kabineti</h1>
     <p data-i18n="heroText">Kerakli xizmatni tanlang, ma’lumotlaringizni kiriting va ariza loyihasini tayyorlang. Tayyor matnni saqlashingiz yoki yuklab olishingiz mumkin.</p>
 
+  </section>
+
+  <section class="camera-ad" aria-label="Videokuzatuv reklamasi">
+    <div class="camera-ad-copy">
+      <span class="camera-ad-tag">REKLAMA UCHUN JOY</span>
+      <h2>Videokuzatuv kameralarini reklama qiling</h2>
+      <p>Kamera va xavfsizlik tizimlari xizmatlaringizni shu yerda tanishtiring. Reklama matni, rasm va aloqa ma’lumotlarini o‘zingiznikiga almashtiring.</p>
+    </div>
+    <a href="tel:+998995536440">Reklama bo‘yicha bog‘lanish</a>
   </section>
 
   <main class="layout">
@@ -139,6 +158,7 @@
               <div class="payment-detail"><span><span data-i18n="cardOwner">Karta egasi:</span> <strong id="paymentOwner">XOLMAXMUTOV ULUGBEK</strong></span><button class="copy-payment" type="button" data-copy="paymentOwner" data-i18n="copy">Nusxalash</button></div>
               <div class="payment-detail"><span><span data-i18n="paymentAmountLabel">To‘lov summasi:</span> <strong id="paymentAmount"></strong></span><button class="copy-payment" type="button" data-copy="paymentAmount" data-i18n="copyAmount">Summani nusxalash</button></div>
             </div>
+            <div class="order-reference" aria-live="polite"><span>Buyurtma raqami:</span> <strong id="orderReference">—</strong><br><small>Bu raqam Telegram xabarida buyurtmani aniqlash uchun. To‘lovni admin qo‘lda tasdiqlaydi.</small><br><button class="new-order" id="newOrderBtn" type="button">Yangi raqam yaratish</button></div>
             <div id="paymentInstructions">
               <strong data-i18n="paymentStepsTitle">Karta orqali qo‘lda to‘lov qilish tartibi</strong>
               <ol class="payment-steps">
@@ -202,15 +222,16 @@
   <script>
     (() => {
       const services = {
-        kredit: { name: 'Kredit ta’tili olish', price: 80000 },
-        gai: { name: 'Avto jarima bo‘yicha shikoyat', price: 50000 },
-        sud: { name: 'Sudga da’vo arizasi', price: 120000 },
-        prokuratura: { name: 'Prokuraturaga shikoyat', price: 150000 },
-        maslahat: { name: 'Shaxsiy huquqiy tahlil', price: 100000 }
+        kredit: { name: 'Kredit ta’tili olish', price: 65000 },
+        gai: { name: 'Avto jarima bo‘yicha shikoyat', price: 40000 },
+        sud: { name: 'Sudga da’vo arizasi', price: 95000 },
+        prokuratura: { name: 'Prokuraturaga shikoyat', price: 120000 },
+        maslahat: { name: 'Shaxsiy huquqiy tahlil', price: 80000 }
       };
       const $ = id => document.getElementById(id);
       const fields = ['fio', 'phone', 'recipient', 'details'];
             let selectedService = 'kredit';
+      let currentOrderReference = '';
       let currentLanguage = ['uz', 'ru', 'en'].includes(localStorage.getItem('arizaLanguage')) ? localStorage.getItem('arizaLanguage') : 'uz';
       const translations = {
         uz: {
@@ -280,6 +301,7 @@
                 $('priceTitle').textContent = price.amount === 0 ? t('freeToday') : t('payment');
 
         $('paymentAmount').textContent = money(price.amount);
+        $('orderReference').textContent = currentOrderReference || '—';
         const isFree = price.amount === 0;
         $('paymentDetails').hidden = isFree;
         $('paymentInstructions').hidden = isFree;
@@ -291,9 +313,11 @@
         const nameLabel = currentLanguage === 'uz' ? 'F.I.Sh.:' : currentLanguage === 'ru' ? 'Ф.И.О.:' : 'Full name:';
         const phoneLabel = t('phone');
         const missing = currentLanguage === 'uz' ? 'kiritilmagan' : currentLanguage === 'ru' ? 'не указано' : 'not provided';
+        const orderLine = currentOrderReference ? `\n${currentLanguage === 'uz' ? 'Buyurtma raqami' : currentLanguage === 'ru' ? 'Номер заказа' : 'Order reference'}: ${currentOrderReference}` : '';
         $('telegramMessage').value = isFree
-          ? `${greeting} ${serviceName} ${currentLanguage === 'uz' ? 'xizmati bugun imtiyoz bo‘yicha bepul. Yuklab olish kodini yuborishingizni so‘rayman.' : currentLanguage === 'ru' ? 'сегодня предоставляется бесплатно по льготе. Прошу отправить код для скачивания.' : 'service is free today under the discount. Please send me a download code.'}\n${nameLabel} ${$('fio').value.trim() || missing}\n${phoneLabel}: ${$('phone').value.trim() || missing}`
-          : `${greeting} ${currentLanguage === 'uz' ? `${serviceName} xizmati bo‘yicha to‘lov qildim.` : currentLanguage === 'ru' ? `Я оплатил(а) услугу «${serviceName}».` : `I have paid for the ${serviceName} service.`}\n${currentLanguage === 'uz' ? 'To‘lov summasi' : currentLanguage === 'ru' ? 'Сумма оплаты' : 'Payment amount'}: ${money(price.amount)}\n${t('cardNumber')} ${$('paymentCard').textContent}\n${nameLabel} ${$('fio').value.trim() || missing}\n${phoneLabel}: ${$('phone').value.trim() || missing}\n${currentLanguage === 'uz' ? 'Chekni tasdiqlab, yuklab olish kodini yuborishingizni so‘rayman.' : currentLanguage === 'ru' ? 'Прошу подтвердить чек и отправить код для скачивания.' : 'Please verify the receipt and send me a download code.'}`;
+          ? `${greeting} ${serviceName} ${currentLanguage === 'uz' ? 'xizmati bugun imtiyoz bo‘yicha bepul. Yuklab olish kodini yuborishingizni so‘rayman.' : currentLanguage === 'ru' ? 'сегодня предоставляется бесплатно по льготе. Прошу отправить код для скачивания.' : 'service is free today under the discount. Please send me a download code.'}\n${nameLabel} ${$('fio').value.trim() || missing}\n${phoneLabel}: ${$('phone').value.trim() || missing}${orderLine}`
+          : `${greeting} ${currentLanguage === 'uz' ? `${serviceName} xizmati bo‘yicha to‘lov qildim.` : currentLanguage === 'ru' ? `Я оплатил(а) услугу «${serviceName}».` : `I have paid for the ${serviceName} service.`}\n${currentLanguage === 'uz' ? 'To‘lov summasi' : currentLanguage === 'ru' ? 'Сумма оплаты' : 'Payment amount'}: ${money(price.amount)}\n${t('cardNumber')} ${$('paymentCard').textContent}\n${nameLabel} ${$('fio').value.trim() || missing}\n${phoneLabel}: ${$('phone').value.trim() || missing}\n${currentLanguage === 'uz' ? 'Chekni tasdiqlab, yuklab olish kodini yuborishingizni so‘rayman.' : currentLanguage === 'ru' ? 'Прошу подтвердить чек и отправить код для скачивания.' : 'Please verify the receipt and send me a download code.'}${orderLine}`;
+        $('telegramBtn').href = `https://t.me/AbubakrSiddiq7777?text=${encodeURIComponent($('telegramMessage').value)}`;
 
                 $('dayIndicator').textContent = todayIsFriday() ? t('friday') : new Date().toLocaleDateString(currentLanguage === 'uz' ? 'uz-UZ' : currentLanguage === 'ru' ? 'ru-RU' : 'en-US', { weekday: 'long' });
 
@@ -330,6 +354,10 @@
           }
           setTimeout(() => { button.textContent = originalLabel; }, 1500);
         });
+      });
+      $('newOrderBtn').addEventListener('click', () => {
+        currentOrderReference = `AR-${Math.floor(100000 + Math.random() * 900000)}`;
+        update();
       });
       $('telegramBtn').addEventListener('click', () => {
         const message = $('telegramMessage');
