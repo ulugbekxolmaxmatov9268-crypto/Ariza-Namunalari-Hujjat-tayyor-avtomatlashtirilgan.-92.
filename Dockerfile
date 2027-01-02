@@ -1,4 +1,4 @@
-[02/01/2027 12:01] ulugbek xolmaxmatov: import os
+FROM python:3.12-slim
 import requests
 from flask import Flask, request, jsonify
 from flask_cors import CORS
